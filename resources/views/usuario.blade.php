@@ -79,44 +79,72 @@
     </style>
 
 </head>
-<body>
+<body> 
 
+<!-- Container principal para centralizar o formulário -->
 <div class="container">
+
+    <!-- Formulário que envia os dados via POST para salvar usuário -->
     <form method="POST" action="/usuario/salvar" class="form">
+        
+        <!-- Token de segurança do Laravel (proteção contra CSRF) -->
         @csrf
 
+        <!-- Título do formulário -->
         <h2>Cadastro</h2>
 
+        <!-- Campo para digitar o nome -->
         <input type="text" name="nome" placeholder="Digite seu nome"><br><br>
 
+        <!-- Campo para digitar o email -->
         <input type="text" name="email" placeholder="Digite seu email"><br><br>
 
+        <!-- Campo de CEP (usado para buscar endereço automático) -->
         <input type="text" id="cep" name="cep" placeholder="Digite seu CEP"><br><br>
 
+        <!-- Campo da rua (preenchido automaticamente) -->
         <input type="text" id="rua" name="rua" placeholder="Digite sua Rua"><br><br>
 
+        <!-- Campo do bairro (preenchido automaticamente) -->
         <input type="text" id="bairro" name="bairro" placeholder="Digite seu Bairro"><br><br>
 
+        <!-- Campo da cidade (preenchido automaticamente) -->
         <input type="text" id="cidade" name="cidade" placeholder="Digite sua Cidade"><br><br>
 
+        <!-- Campo do estado (preenchido automaticamente) -->
         <input type="text" id="estado" name="estado" placeholder="Digite seu Estado"><br><br>
 
+        <!-- Botão para enviar o formulário -->
         <button type="submit">Salvar</button>
     </form>
 </div>
 
 <script>
+    // Quando o usuário sair do campo CEP (evento "blur")
     document.getElementById('cep').addEventListener('blur', function() {
+
+        // Remove tudo que não for número do CEP
         let cep = this.value.replace(/\D/g, '');
 
+        // Verifica se o CEP tem 8 dígitos (formato válido)
         if (cep.length == 8) {
+
+            // Faz requisição para a API ViaCEP
             fetch(`https://viacep.com.br/ws/${cep}/json/`)
+
+            // Converte a resposta para JSON
             .then(r => r.json())
+
+            // Trabalha com os dados retornados
             .then(d => {
+
+                // Se a API retornar erro, mostra alerta
                 if (d.erro) {
                     alert('CEP inválido');
                     return;
                 }
+
+                // Preenche automaticamente os campos com os dados da API
                 document.getElementById('rua').value    = d.logradouro;
                 document.getElementById('bairro').value = d.bairro;
                 document.getElementById('cidade').value = d.localidade;
